@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>Chrome Dino — прототип</title>
+
+
+<!-- Основные метаданные и фавикон -->
+<link rel="icon" href="data:,"><!-- пустой фавикон -->
+
+
+<!-- Подключаем стили и скрипты (CSS/JS будут отдельными файлами) -->
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/game.js" defer></script>
+
+</head>
+<body>
+<main id="app">
+<!-- HUD: счет, лучший результат -->
+<header class="hud">
+<div class="score">
+<span id="scoreLabel">Очки</span>
+<span id="score">0</span>
+</div>
+<div class="highscore">
+<span id="highscoreLabel">Рекорд</span>
+<span id="highscore">0</span>
+</div>
+</header>
+
+
+<!-- Игровое поле: канвас для рендеринга (SVG/canvas) -->
+<section class="game-area" role="application" aria-label="Игровая область">
+<!-- Используем <canvas> для производительного рендера -->
+<canvas id="gameCanvas" width="900" height="250"></canvas>
+
+</section>
+
+<!-- Контролы для сенсорных устройств -->
+<div class="controls">
+<button id="jumpBtn" aria-label="Прыжок">Прыжок</button>
+<button id="duckBtn" aria-label="Присесть">Присесть</button>
+<button id="restartBtn" aria-label="Перезапустить">Старт</button>
+</div>
+<!-- Подвал с подсказками -->
+<footer class="help">
+<p>Управление: пробел / стрелка вверх — прыжок, стрелка вниз — пригнуться. На мобильных — кнопки внизу.</p>
+</footer>
+</main>
+
+
+<!-- EXECUTABLE: Game bootstrap -> game.js подключен как модуль (defer) -->
+</body>
+</html>
